@@ -4,6 +4,7 @@ const express = require("express");
 const http = require("http");
 const path = require("path");
 const { Server } = require("socket.io");
+const crypto = require("crypto");
 
 const PORT = process.env.PORT || 3000;
 const MAX_LEN = 500;
@@ -31,6 +32,7 @@ const reports = new Map();
 const bans = new Map();
 const lastSeen = new Map();
 const lastVoice = new Map();
+const lastReveal = new Map();
 
 const BAD_WORDS = ["fuck", "bitch", "magi", "khanki", "chudi", "bokachoda", "harami"];
 const clean = (t) => {
@@ -55,6 +57,26 @@ const limited = (map, id, max, windowMs) => {
   return false;
 };
 
+const startedAt = Date.now();
+let totalMessages = 0, totalChats = 0, peakOnline = 0, peakAt = 0;
+const minuteBuckets = new Array(60).fill(0);
+let lastBucket = Math.floor(Date.now() / 1000);
+let visitorDay = "", visitorsToday = new Set();
+const dhakaDay = () => new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10);
+function countVisitor(ip) {
+  const d = dhakaDay();
+  if (d !== visitorDay) { visitorDay = d; visitorsToday = new Set(); }
+  visitorsToday.add(crypto.createHash("sha256").update(ip + d).digest("hex").slice(0, 16));
+}
+function tickBuckets() {
+  const now = Math.floor(Date.now() / 1000);
+  for (let s = lastBucket + 1; s <= now && s - lastBucket <= 60; s++) minuteBuckets[s % 60] = 0;
+  if (now - lastBucket > 60) minuteBuckets.fill(0);
+  lastBucket = now;
+}
+function countMessage() { tickBuckets(); minuteBuckets[lastBucket % 60]++; totalMessages++; }
+function perMinute() { tickBuckets(); return minuteBuckets.reduce((a, b) => a + b, 0); }
+
 let statsTimer = null;
 function broadcastStats() {
   if (statsTimer) return;
@@ -62,7 +84,10 @@ function broadcastStats() {
     statsTimer = null;
     const byCollege = new Array(COLLEGE_COUNT).fill(0);
     for (const s of io.sockets.sockets.values()) byCollege[(profiles.get(s.id) || { c: 0 }).c]++;
-    io.emit("stats", { total: io.engine.clientsCount, byCollege });
+    const online = io.engine.clientsCount;
+    if (online > peakOnline) { peakOnline = online; peakAt = Date.now(); }
+    if (visitorDay !== dhakaDay()) { visitorDay = dhakaDay(); visitorsToday = new Set(); }
+    io.emit("stats", { total: online, byCollege, peak: peakOnline, peakAt, messages: totalMessages, perMinute: perMinute(), visitors: visitorsToday.size, chats: totalChats, since: startedAt });
   }, 500);
 }
 
@@ -83,6 +108,8 @@ function findPartner(socket) {
     waiting = null;
     partners.set(socket.id, other);
     partners.set(other, socket.id);
+    totalChats++;
+    broadcastStats();
     socket.emit("matched", profiles.get(other) || { c: 0, d: 0 });
     io.to(other).emit("matched", profiles.get(socket.id) || { c: 0, d: 0 });
   } else {
@@ -97,6 +124,7 @@ io.on("connection", (socket) => {
     socket.emit("banned");
     return socket.disconnect(true);
   }
+  countVisitor(ip);
   broadcastStats();
 
   socket.on("profile", (p) => {
@@ -113,6 +141,7 @@ io.on("connection", (socket) => {
     if (!other || typeof text !== "string" || !text.trim()) return;
     if (limited(lastSeen, socket.id, MSG_LIMIT, MSG_WINDOW)) return socket.emit("slow-down");
     io.to(other).emit("message", clean(text.trim()));
+    countMessage();
   });
 
   socket.on("voice", (buf, mime) => {
@@ -121,6 +150,17 @@ io.on("connection", (socket) => {
     if (typeof mime !== "string" || !/^audio\/[a-z0-9.+-]+(;\s*codecs=[a-z0-9.,"\s-]+)?$/i.test(mime)) return;
     if (limited(lastVoice, socket.id, VOICE_LIMIT, VOICE_WINDOW)) return socket.emit("slow-down");
     io.to(other).emit("voice", buf, mime);
+    countMessage();
+  });
+
+  socket.on("reveal", (p) => {
+    const other = partners.get(socket.id);
+    if (!other || !p || typeof p !== "object") return;
+    const n = typeof p.n === "string" ? clean(p.n.trim()).slice(0, 30) : "";
+    const ph = typeof p.p === "string" && p.p.length <= 80000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.p) ? p.p : "";
+    if (!n && !ph) return;
+    if (limited(lastReveal, socket.id, 3, 60000)) return;
+    io.to(other).emit("reveal", { n, p: ph });
   });
 
   socket.on("typing", (on) => {
@@ -158,9 +198,12 @@ io.on("connection", (socket) => {
     unpair(socket.id, "disconnected");
     lastSeen.delete(socket.id);
     lastVoice.delete(socket.id);
+    lastReveal.delete(socket.id);
     profiles.delete(socket.id);
     broadcastStats();
   });
 });
+
+setInterval(broadcastStats, 10000);
 
 server.listen(PORT, () => console.log("DCU Get Together running on port " + PORT));
