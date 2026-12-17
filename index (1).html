@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DCU Get Together</title>
+<meta name="claude:search" content="DCU Get Together is an anonymous one-to-one random chat site for Dhaka Central University students, like Omegle or a campus stranger chat. Students accept the rules, tap Start, get matched with a random classmate, and can end the chat, find someone new, or report. Bengali interface with a navy, maroon and orange look and the DCU crest as its logo, made by RK Parvej in light and dark.">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10285a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DCU Chat">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#0b1730);--card:light-dark(#ffffff,#13234a);--ink:light-dark(#0f1d3d,#eef2fb);--mute:light-dark(#5b6478,#a9b4cc);--line:light-dark(#e4ddd0,#26386a);--acc:light-dark(#8b1a1d,#d2453f);--sun:#f28c1c;--acc2:#10285a;--me:light-dark(#10285a,#2f55b0);--them:light-dark(#ece6da,#1d2f5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:600}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--acc);color:#fff}.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:12px;padding:12px clamp(14px,3vw,28px);border-bottom:1px solid var(--line);background:var(--card)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.logo img{flex:none;border-radius:10px;display:block}
+.olabel{white-space:nowrap}@media(max-width:520px){.olabel{display:none}.logo{font-size:16px}}
+#histBtn{display:flex;align-items:center;gap:6px;padding:0 12px}
+.online{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:14px;margin-inline-start:auto;background:transparent;border:1.5px solid var(--line);padding:0 12px;font-weight:500}
+.dot{width:9px;height:9px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 4px #2fbf7133}
+#demo{background:var(--acc2);color:#f7f4ee;text-align:center;font-size:14px;padding:6px 12px}
+</style>
+<header>
+  <div class="logo">
+    <img src="data:image/jpeg;base64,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" width="44" height="44" alt="DCU লোগো">
+    DCU Get Together
+  </div>
+  <button class="online" id="onlineBtn" aria-label="কে কে অনলাইনে আছে দেখুন"><span class="dot"></span><span id="count">—</span><span class="olabel"> জন অনলাইনে</span></button>
+  <button class="ghost" id="histBtn" aria-label="আগের চ্যাট"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span class="olabel"> আগের চ্যাট</span></button>
+  <button class="btn hide" id="install">অ্যাপ ইনস্টল</button>
+  <button class="ghost" id="rulesBtn">নিয়মাবলি</button>
+</header>
+<div id="demo" class="hide">ডেমো মোড: সার্ভার চালু নেই, তাই এখানে একজন নমুনা "অপরিচিত" উত্তর দিচ্ছে। সার্ভারে চালালে আসল শিক্ষার্থীদের সাথে যুক্ত হবেন।</div>
+
+<style>
+#home{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1240px;width:100%;margin:0 auto;padding:clamp(24px,5vw,64px) clamp(16px,3vw,28px)}
+#home h1{font-family:"Sofia Sans Condensed","Hind Siliguri",sans-serif;font-size:clamp(40px,7vw,76px);line-height:1.02;margin:0 0 6px;letter-spacing:-.5px}
+#home h1 span{color:var(--sun)}
+.bn{font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.3;margin:0 0 14px}
+.lead{color:var(--mute);font-size:17px;max-width:34em;margin:0 0 24px}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:0 0 18px;font-size:15px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 0 16px;max-width:520px}
+.pick label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+select{font:inherit;font-size:16px;min-height:46px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+@media(max-width:480px){.pick{grid-template-columns:1fr}}
+#homeStats{margin-top:18px;max-width:520px}
+.me-card{display:flex;gap:14px;align-items:center;margin:0 0 16px;max-width:520px;padding:12px;border:1.5px solid var(--line);border-radius:16px;background:var(--card)}
+.av{width:64px;height:64px;border-radius:50%;flex:none;object-fit:cover;background:var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.me-card .f{flex:1;display:flex;flex-direction:column;gap:6px}
+.me-card input[type=text]{font:inherit;font-size:16px;min-height:42px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.me-card .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.me-card .row button{min-height:36px;padding:0 12px;font-size:14px}
+.pav{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.agree input{width:22px;height:22px;accent-color:var(--acc);flex:none;margin-top:2px}
+#start{font-size:18px;padding:0 30px;min-height:54px}
+#start:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+.dev{font-size:15px;margin:6px 0 0;color:var(--mute)}.dev b{color:var(--ink)}
+.art{background:var(--acc2);border-bottom:8px solid var(--acc);border-radius:28px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:12px;min-height:340px;justify-content:center}
+.b{max-width:80%;padding:10px 16px;border-radius:18px;font-size:16px}
+.b.l{background:#f7f4ee;color:#0f1d3d;border-bottom-left-radius:4px}
+.b.r{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.tag{font-size:12px;opacity:.8;color:#f7f4ee}
+.tag.r{align-self:flex-end}
+@media(max-width:760px){#home{grid-template-columns:1fr}.art{min-height:0;order:-1}}
+</style>
+<main id="home">
+  <section>
+    <h1>DCU <span>Get Together</span></h1>
+    <p class="bn">ঢাকা সেন্ট্রাল ইউনিভার্সিটির শিক্ষার্থীদের ভার্চুয়াল আড্ডার নতুন ঠিকানা</p>
+    <p class="lead">নাম-পরিচয় ছাড়াই ক্যাম্পাসের অচেনা এক সহপাঠীর সাথে সরাসরি কথা বলুন। ভালো না লাগলে এক ক্লিকে নতুন কাউকে খুঁজুন। কোনো মেসেজ সংরক্ষণ করা হয় না।</p>
+    <div class="me-card">
+      <div class="av" id="myAv"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+      <div class="f">
+        <input type="text" id="myName" maxlength="30" placeholder="আপনার নাম (ঐচ্ছিক)" aria-label="আপনার নাম">
+        <div class="row">
+          <label class="ghost" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;font-size:14px;cursor:pointer">ছবি বাছুন<input type="file" id="myPhoto" accept="image/*" style="display:none"></label>
+          <button type="button" class="ghost" id="rmPhoto">ছবি সরান</button>
+        </div>
+        <label class="row" style="gap:6px"><input type="checkbox" id="autoShare" style="width:18px;height:18px;accent-color:var(--acc)"> নতুন সঙ্গীকে নিজে থেকেই নাম-ছবি দেখান</label>
+      </div>
+    </div>
+    <div class="pick">
+      <label>আপনার কলেজ<select id="selC"></select></label>
+      <label>ডিপার্টমেন্ট<select id="selD"></select></label>
+    </div>
+    <label class="agree"><input type="checkbox" id="agree"> <span>আমি ১৮+ বয়সী শিক্ষার্থী এবং <a href="#" id="rulesLink" style="color:var(--acc)">নিয়মাবলি</a> মেনে চলব।</span></label>
+    <button class="btn" id="start" disabled>আড্ডা শুরু করুন</button>
+    <p class="small hide" id="iosTip">iPhone-এ অ্যাপ হিসেবে রাখতে: Safari-তে Share চাপুন, তারপর "Add to Home Screen"।</p>
+    <div id="homeStats"></div>
+    <p class="small">এটি একটি শিক্ষার্থী-উদ্যোগ; বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট নয়।</p>
+    <p class="dev">ডেভেলপার: <b>RK Parvej</b></p>
+  </section>
+  <div class="art" aria-hidden="true">
+    <span class="tag">অপরিচিত সহপাঠী</span>
+    <div class="b l">হাই! কোন ডিপার্টমেন্ট? 👋</div>
+    <span class="tag r">আপনি</span>
+    <div class="b r">CSE, ২য় বর্ষ। তুমি?</div>
+    <span class="tag">অপরিচিত সহপাঠী</span>
+    <div class="b l">ইংরেজি! ক্যান্টিনের চা নিয়ে তোমার মত কী?</div>
+    <div class="b r">সেরা, তবে লাইনটা লম্বা 😄</div>
+  </div>
+</main>
+
+<style>
+#board{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(90deg,#0d1e47,#1d3b86);color:#eef2fb;padding:8px clamp(12px,3vw,20px);flex:none}
+#board::-webkit-scrollbar{display:none}
+#board .live{display:inline-flex;align-items:center;gap:6px;color:#ffb35c;font-weight:700;font-size:13px;flex:none;margin-inline-end:4px}
+#board .live i{width:8px;height:8px;border-radius:50%;background:#f28c1c;animation:pulse 1.4s infinite}
+#board .st{flex:none;display:flex;flex-direction:column;align-items:center;min-width:76px;padding:4px 10px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff1a;line-height:1.15}
+#board .st b{font-size:19px;color:#fff;font-variant-numeric:tabular-nums}
+#board .st span{font-size:11px;color:#c9d4ee;white-space:nowrap}
+#board .st:first-of-type b{color:#ffb35c}
+#board .bd-note{flex:none;font-size:11px;color:#a9b4cc;margin-inline-start:6px;white-space:nowrap}
+#chat{flex:1;display:flex;flex-direction:column;max-width:900px;width:100%;margin:0 auto;min-height:0}
+.bar{display:flex;align-items:center;gap:8px;padding:12px clamp(12px,3vw,20px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.who{margin-inline-end:auto}
+.who b{display:block;font-size:17px}
+#status{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
+#status i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+#status.on i{background:#2fbf71}
+#report{background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:0 12px}
+.hitem{display:block;width:100%;text-align:start;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-height:auto;font-weight:400}
+.hitem b{display:block;font-size:15px}.hitem span{display:block;font-size:13px;color:var(--mute)}
+#histBody .m{max-width:85%}#histBody .m.me{align-self:flex-end}#histBody .m.them{align-self:flex-start}
+.pinfo{display:block;font-size:14px;color:var(--acc);font-weight:600}
+.m audio{display:block;width:240px;max-width:62vw;height:40px}
+.vlabel{font-size:12px;opacity:.8;margin-bottom:4px}
+#mic{background:var(--acc2);color:#fff;padding:0 14px;display:flex;align-items:center;justify-content:center}
+#mic.rec{background:#c62828;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+#recBar{flex:1;display:flex;align-items:center;gap:10px;font-weight:600;color:#c62828}
+#recBar button{background:transparent;border:1.5px solid var(--line);color:var(--ink);padding:0 12px}
+.srow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.srow .sbar{padding:0;border:0;display:block;align-self:center;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.srow .sbar i{display:block;height:100%;background:var(--acc)}
+.srow b{text-align:end}
+#msgs{flex:1;overflow-y:auto;padding:18px clamp(12px,3vw,20px);display:flex;flex-direction:column;gap:8px}
+.m{max-width:78%;padding:9px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:var(--me);color:#fff;border-bottom-right-radius:4px}
+.m.them{align-self:flex-start;background:var(--them);border-bottom-left-radius:4px}
+.sys{align-self:center;color:var(--mute);font-size:14px;text-align:center;padding:4px 10px}
+#typing{color:var(--mute);font-size:14px;padding:0 20px;height:22px}
+form{display:flex;gap:8px;padding:10px clamp(12px,3vw,20px) 16px;border-top:1px solid var(--line)}
+textarea{flex:1;resize:none;font:inherit;font-size:16px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);height:48px;max-height:120px}
+.spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite;display:inline-block;vertical-align:middle;margin-inline-end:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+<main id="chat" class="hide">
+  <div id="board" aria-label="Live stats">
+    <span class="live"><i></i>LIVE</span>
+    <div class="st"><b id="bdOnline">০</b><span>Online now</span></div>
+    <div class="st"><b id="bdPeak">০</b><span>Peak online</span></div>
+    <div class="st"><b id="bdMsg">০</b><span>Messages sent</span></div>
+    <div class="st"><b id="bdPm">০</b><span>Per minute</span></div>
+    <div class="st"><b id="bdVis">০</b><span>Visitors today</span></div>
+    <div class="st"><b id="bdChats">০</b><span>Total chats</span></div>
+    <span class="bd-note" id="bdSince"></span>
+  </div>
+  <div class="bar">
+    <img id="pAv" class="pav hide" alt=""><div class="who"><b id="pName">অপরিচিত সহপাঠী</b><span id="pInfo" class="pinfo"></span><span id="status"><i></i><span id="stText">খোঁজা হচ্ছে…</span></span></div>
+    <button class="ghost" id="revealBtn" disabled>পরিচয় দিন</button>
+    <button id="report" title="রিপোর্ট করুন" aria-label="রিপোর্ট করুন">⚑ রিপোর্ট</button>
+    <button class="ghost" id="end">চ্যাট শেষ</button>
+    <button class="btn" id="next">নতুন খুঁজুন</button>
+  </div>
+  <div id="msgs" aria-live="polite"></div>
+  <div id="typing"></div>
+  <form id="form">
+    <textarea id="text" maxlength="500" placeholder="মেসেজ লিখুন…" aria-label="মেসেজ" disabled></textarea>
+    <div id="recBar" class="hide"><span>● রেকর্ড হচ্ছে <span id="recTime">0:00</span></span><button type="button" id="recCancel">বাতিল</button></div>
+    <button type="button" id="mic" disabled aria-label="ভয়েস মেসেজ রেকর্ড করুন"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="btn" id="send" disabled>পাঠান</button>
+  </form>
+</main>
+
+<style>
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);max-width:520px;width:calc(100% - 32px);padding:24px}
+dialog::backdrop{background:#0008}
+dialog h2{margin:0 0 10px;font-size:24px}
+dialog ol{padding-inline-start:20px;margin:0 0 18px}
+dialog li{margin-bottom:6px}
+</style>
+<dialog id="histDlg">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><h2 id="histTitle" style="margin:0;flex:1">আগের চ্যাট</h2><button class="ghost" id="histBack" style="display:none">← ফিরে যান</button></div>
+  <label class="agree" style="margin-bottom:10px"><input type="checkbox" id="saveToggle"> <span>এই ফোনে চ্যাট সেভ রাখুন (শুধু আপনার ফোনে থাকে, সার্ভারে না)</span></label>
+  <div id="histBody" style="max-height:60vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px"></div>
+  <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+    <button class="btn" id="closeHist">বন্ধ করুন</button>
+    <button class="ghost" id="histDel">সব মুছুন</button>
+  </div>
+</dialog>
+<dialog id="statsDlg">
+  <h2>এখন অনলাইনে</h2>
+  <p style="margin:0 0 12px;color:var(--mute);font-size:14px">কোন কলেজ থেকে কতজন আছেন। কারো নাম বা পরিচয় দেখানো হয় না।</p>
+  <div id="statsList"></div>
+  <button class="btn" id="closeStats" style="margin-top:14px">বন্ধ করুন</button>
+</dialog>
+<dialog id="rules">
+  <h2>নিয়মাবলি ও প্রাইভেসি</h2>
+  <ol>
+    <li>সবার সাথে সম্মান রেখে কথা বলুন। হয়রানি, গালিগালাজ বা ঘৃণাসূচক কথা নিষেধ।</li>
+    <li>নিজের বা অন্যের ফোন নম্বর, ঠিকানা, আইডি বা ছবি শেয়ার করবেন না।</li>
+    <li>কেউ অস্বস্তিকর কিছু বললে "রিপোর্ট" চাপুন। ৩টি রিপোর্ট পেলে ২৪ ঘণ্টার জন্য ব্লক।</li>
+    <li>কোনো লেখা বা ভয়েস মেসেজ সার্ভারে সংরক্ষণ করা হয় না; চ্যাট শেষ হলেই মুছে যায়।</li>
+    <li>নাম ও ছবি দেওয়া ঐচ্ছিক। আপনি "পরিচয় দিন" চাপলে বা "নিজে থেকেই দেখান" চালু রাখলে তবেই সঙ্গী তা দেখবে। সার্ভারে নাম-ছবি জমা থাকে না। অশালীন ছবি দিলে রিপোর্ট ও ব্লক হবে।</li>
+    <li>"আগের চ্যাট" শুধু আপনার নিজের ফোনেই সেভ থাকে। মনে রাখবেন, আপনার সঙ্গীর ফোনেও কথোপকথন সেভ থাকতে পারে।</li>
+    <li>ভয়েস মেসেজে আপনার কণ্ঠ শুনে কেউ চিনে ফেলতে পারে, তাই ভেবে পাঠাবেন। প্রতিটি ভয়েস সর্বোচ্চ ১ মিনিট।</li>
+    <li>কলেজ ও ডিপার্টমেন্ট আপনি নিজে বেছে দেন; চ্যাটের সঙ্গী শুধু এটুকুই দেখতে পায়। না বলতে চাইলে "বলতে চাই না" রাখুন।</li>
+    <li>এটি শিক্ষার্থীদের উদ্যোগ, বিশ্ববিদ্যালয়ের অফিসিয়াল সেবা নয়। ডেভেলপার: RK Parvej।</li>
+  </ol>
+  <button class="btn" id="closeRules">বুঝেছি</button>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const COLLEGES=['বলতে চাই না','ঢাকা কলেজ','ইডেন মহিলা কলেজ','সরকারি তিতুমীর কলেজ','কবি নজরুল সরকারি কলেজ','বেগম বদরুন্নেসা সরকারি মহিলা কলেজ','সরকারি শহীদ সোহরাওয়ার্দী কলেজ','সরকারি বাঙলা কলেজ'];
+const DEPTS=['বলতে চাই না','বাংলা','ইংরেজি','অর্থনীতি','রাষ্ট্রবিজ্ঞান','ইতিহাস','ইসলামের ইতিহাস ও সংস্কৃতি','দর্শন','সমাজবিজ্ঞান','সমাজকর্ম','মনোবিজ্ঞান','ভূগোল','গণিত','পরিসংখ্যান','পদার্থবিজ্ঞান','রসায়ন','উদ্ভিদবিজ্ঞান','প্রাণিবিজ্ঞান','হিসাববিজ্ঞান','ব্যবস্থাপনা','মার্কেটিং','ফিন্যান্স','অন্যান্য'];
+const fill=(sel,arr,v)=>{sel.innerHTML=arr.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');sel.value=v};
+let saved={};try{saved=JSON.parse(localStorage.getItem('dcuProfile')||'{}')}catch(e){}
+fill($('selC'),COLLEGES,saved.c|0);fill($('selD'),DEPTS,saved.d|0);
+let me={n:'',p:'',a:false};try{me=Object.assign(me,JSON.parse(localStorage.getItem('dcuMe')||'{}'))}catch(e){}
+const saveMe=()=>{try{localStorage.setItem('dcuMe',JSON.stringify(me))}catch(e){sys('ছবিটি সেভ করা গেল না।')}};
+function drawMe(){$('myName').value=me.n||'';$('autoShare').checked=!!me.a;const av=$('myAv');if(me.p&&/^data:image\/jpeg;base64,/.test(me.p)){av.innerHTML='';const i=document.createElement('img');i.src=me.p;i.alt='';i.style.cssText='width:100%;height:100%;object-fit:cover';av.append(i)}}
+$('myName').oninput=e=>{me.n=e.target.value.slice(0,30);saveMe()};
+$('autoShare').onchange=e=>{me.a=e.target.checked;saveMe()};
+$('rmPhoto').onclick=()=>{me.p='';saveMe();$('myAv').innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>'};
+$('myPhoto').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const img=new Image();const u=URL.createObjectURL(f);img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);me.p=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(u);saveMe();drawMe()};img.src=u;e.target.value=''};
+drawMe();
+const myProfile=()=>({c:+$('selC').value|0,d:+$('selD').value|0});
+for(const id of ['selC','selD'])$(id).onchange=()=>{try{localStorage.setItem('dcuProfile',JSON.stringify(myProfile()))}catch(e){}if(sock&&sock.connected)sock.emit('profile',myProfile())};
+const infoText=p=>{if(!p)return'';const c=p.c>0&&p.c<COLLEGES.length?COLLEGES[p.c]:'',d=p.d>0&&p.d<DEPTS.length?DEPTS[p.d]:'';return [c,d].filter(Boolean).join(' · ')||'কলেজ/ডিপার্টমেন্ট জানাননি'};
+let lastStats=null;
+const bn=n=>{try{return Number(n).toLocaleString('bn-BD')}catch(e){return String(n)}};
+const shortBn=n=>n>=1e6?bn(Math.round(n/1e5)/10)+'M':n>=1e4?bn(Math.round(n/100)/10)+'K':bn(n);
+const en=n=>Number(n).toLocaleString('en-US');const shortEn=n=>n>=1e6?(Math.round(n/1e5)/10)+'M':n>=1e4?(Math.round(n/100)/10)+'K':en(n);
+function drawBoard(st){$('bdOnline').textContent=en(st.total);$('bdPeak').textContent=en(st.peak||st.total);
+  $('bdMsg').textContent=shortEn(st.messages|0);$('bdPm').textContent=en(st.perMinute|0);$('bdVis').textContent=shortEn(st.visitors|0);$('bdChats').textContent=shortEn(st.chats|0);
+  if(st.since){let t='';try{t=new Date(st.since).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})}catch(e){}$('bdSince').textContent='Counting since '+t}}
+function drawStats(st){lastStats=st;$('count').textContent=st.total;drawBoard(st);const rows=st.byCollege.map((n,i)=>({n,i})).filter(r=>r.i>0&&r.n>0).sort((a,b)=>b.n-a.n);const other=st.byCollege[0]||0;const max=Math.max(1,...st.byCollege);
+  const mk=(name,n)=>{const r=document.createElement('div');r.className='srow';const a=document.createElement('span');a.textContent=name;const bar=document.createElement('span');bar.className='sbar';const i=document.createElement('i');i.style.width=(n/max*100)+'%';bar.append(i);const b=document.createElement('b');b.textContent=n;r.append(a,bar,b);return r};
+  for(const box of [$('statsList'),$('homeStats')]){box.textContent='';if(box.id==='homeStats'){const h=document.createElement('div');h.style.cssText='font-weight:700;margin-bottom:4px';h.textContent='এখন অনলাইনে '+st.total+' জন';box.append(h)}
+    rows.forEach(r=>box.append(mk(COLLEGES[r.i],r.n)));if(other)box.append(mk('কলেজ জানাননি / খুঁজছেন',other))}}
+$('onlineBtn').onclick=()=>{if(lastStats)drawStats(lastStats);$('statsDlg').showModal()};
+$('closeStats').onclick=()=>$('statsDlg').close();
+const home=$('home'),chat=$('chat'),msgs=$('msgs'),text=$('text'),send=$('send');
+let sock=null,demo=false,paired=false,typingT=0,demoT=[];
+
+// rules dialog
+const openRules=e=>{e&&e.preventDefault();$('rules').showModal()};
+$('rulesBtn').onclick=openRules;$('rulesLink').onclick=openRules;
+$('closeRules').onclick=()=>$('rules').close();
+$('agree').onchange=e=>$('start').disabled=!e.target.checked;
+
+function sys(t,spin){const d=document.createElement('div');d.className='sys';if(spin){const s=document.createElement('span');s.className='spin';d.append(s)}d.append(t);msgs.append(d);msgs.scrollTop=msgs.scrollHeight}
+function bubble(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;msgs.append(d);msgs.scrollTop=msgs.scrollHeight;logMsg({w:who,t:'text',v:String(t)})}
+function setPaired(on,label){paired=on;text.disabled=send.disabled=$('mic').disabled=$('revealBtn').disabled=!on;if(!on){stopRec(false);if(label!=='অনলাইন'&&label!=='সংযোগ বিচ্ছিন্ন'&&label!=='চ্যাট শেষ'&&label!=='রিপোর্ট করা হয়েছে')$('pInfo').textContent=''}$('status').className=on?'on':'';$('stText').textContent=label;$('typing').textContent='';if(on)text.focus()}
+
+// ---------- real server ----------
+function connect(){
+  if(!window.io)return goDemo();
+  sock=io(location.origin,{reconnectionAttempts:3,timeout:4000});
+  const fail=setTimeout(()=>{if(!sock.connected){sock.close();goDemo()}},4500);
+  sock.on('connect',()=>clearTimeout(fail));
+  sock.on('connect_error',()=>{clearTimeout(fail);sock.close();goDemo()});
+  sock.on('connect',()=>sock.emit('profile',myProfile()));
+  sock.on('reveal',r=>{if(!r||typeof r!=='object')return;const n=typeof r.n==='string'?r.n.slice(0,30):'';const ph=typeof r.p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r.p)?r.p:'';
+    if(n)$('pName').textContent=n;if(ph){$('pAv').src=ph;$('pAv').classList.remove('hide')}sys('সঙ্গী তার পরিচয় দিয়েছেন'+(n?': '+n:''));if(cur){cur.info=(n?n+' · ':'')+cur.info;cur.photo=ph}});
+  sock.on('stats',st=>{if(st&&Array.isArray(st.byCollege))drawStats({total:st.total|0,byCollege:st.byCollege.map(n=>n|0),peak:st.peak|0,messages:+st.messages||0,perMinute:st.perMinute|0,visitors:st.visitors|0,chats:st.chats|0,since:+st.since||0})});
+  sock.on('voice',(buf,mime)=>{$('typing').textContent='';voiceBubble(new Blob([buf],{type:String(mime)}),'them')});
+  sock.on('waiting',()=>{msgs.textContent='';sys('কাউকে খোঁজা হচ্ছে…',1);setPaired(false,'খোঁজা হচ্ছে…')});
+  sock.on('matched',p=>{msgs.textContent='';resetPartner();newSession(infoText(p));setTimeout(()=>{if(me.a&&paired)reveal()},300);$('pInfo').textContent=infoText(p);sys('একজন সহপাঠী যুক্ত হয়েছেন'+(infoText(p)?' ('+infoText(p)+')':'')+'! কথা শুরু করুন। 👋');setPaired(true,'অনলাইন')});
+  sock.on('message',t=>{$('typing').textContent='';bubble(t,'them')});
+  sock.on('typing',on=>$('typing').textContent=on==='rec'?'ভয়েস রেকর্ড করছে…':on?'লিখছে…':'');
+  sock.on('partner-left',()=>{sys('অপরিচিত সহপাঠী চলে গেছেন। "নতুন খুঁজুন" চাপুন।');setPaired(false,'সংযোগ বিচ্ছিন্ন')});
+  sock.on('ended',()=>{sys('আপনি চ্যাট শেষ করেছেন।');setPaired(false,'চ্যাট শেষ')});
+  sock.on('reported',()=>{sys('রিপোর্ট জমা হয়েছে। ধন্যবাদ, আপনাকে সংযোগ থেকে সরিয়ে দেওয়া হয়েছে।');setPaired(false,'রিপোর্ট করা হয়েছে')});
+  sock.on('slow-down',()=>sys('একটু ধীরে! খুব দ্রুত মেসেজ পাঠাচ্ছেন।'));
+  sock.on('banned',()=>{sys('একাধিক রিপোর্টের কারণে আপনাকে ২৪ ঘণ্টার জন্য ব্লক করা হয়েছে।');setPaired(false,'ব্লকড')});
+}
+
+// ---------- demo mode (no server) ----------
+const lines=['হাই! কেমন আছো?','আমি বিবিএ-তে পড়ি। তুমি কোন ডিপার্টমেন্ট?','ক্যাম্পাসে প্রিয় জায়গা কোনটা?','সেমিস্টার ফাইনালের প্রস্তুতি কেমন? 😅','আজকের ক্লাসটা অনেক লম্বা ছিল!','ভালো লাগলো কথা বলে 🙂'];
+let li=0;
+function goDemo(){if(demo)return;demo=true;$('demo').classList.remove('hide');drawStats({total:5,byCollege:[1,1,0,2,0,0,1,0],peak:5,messages:0,perMinute:0,visitors:5,chats:0,since:Date.now()});$('bdSince').textContent='Demo numbers';if(!chat.classList.contains('hide'))demoFind()}
+function clearDemo(){demoT.forEach(clearTimeout);demoT=[]}
+function demoFind(){clearDemo();msgs.textContent='';sys('কাউকে খোঁজা হচ্ছে…',1);setPaired(false,'খোঁজা হচ্ছে…');li=0;
+  demoT.push(setTimeout(()=>{msgs.textContent='';resetPartner();if(me.a)setTimeout(()=>{if(paired)reveal()},300);newSession(infoText({c:1,d:2}));$('pInfo').textContent=infoText({c:1,d:2});sys('একজন সহপাঠী যুক্ত হয়েছেন ('+infoText({c:1,d:2})+')! কথা শুরু করুন। 👋');setPaired(true,'অনলাইন')},1400))}
+function demoReply(){if(li>=lines.length){demoT.push(setTimeout(()=>{sys('অপরিচিত সহপাঠী চলে গেছেন। "নতুন খুঁজুন" চাপুন।');setPaired(false,'সংযোগ বিচ্ছিন্ন')},1500));return}
+  demoT.push(setTimeout(()=>$('typing').textContent='লিখছে…',600));
+  demoT.push(setTimeout(()=>{$('typing').textContent='';if(paired)bubble(lines[li++],'them')},1800))}
+
+// ---------- actions ----------
+function find(){demo?demoFind():sock&&sock.emit('find')}
+$('start').onclick=()=>{home.classList.add('hide');chat.classList.remove('hide');msgs.textContent='';sys('সার্ভারে যুক্ত হচ্ছে…',1);
+  if(demo)return demoFind();
+  if(sock&&sock.connected)return find();
+  if(sock)sock.once('connect',find)};
+$('next').onclick=find;
+$('end').onclick=()=>{if(demo){clearDemo();if(paired){sys('আপনি চ্যাট শেষ করেছেন।');setPaired(false,'চ্যাট শেষ')}}else sock&&sock.emit('end')};
+$('report').onclick=()=>{if(!paired)return;if(demo){clearDemo();sys('রিপোর্ট জমা হয়েছে। ধন্যবাদ, আপনাকে সংযোগ থেকে সরিয়ে দেওয়া হয়েছে।');setPaired(false,'রিপোর্ট করা হয়েছে')}else sock.emit('report')};
+$('form').onsubmit=e=>{e.preventDefault();const t=text.value.trim();if(!t||!paired)return;bubble(t,'me');text.value='';
+  if(demo)demoReply();else{sock.emit('message',t);sock.emit('typing',false)}};
+text.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('form').requestSubmit()}};
+text.oninput=()=>{if(demo||!sock||!paired)return;sock.emit('typing',true);clearTimeout(typingT);typingT=setTimeout(()=>sock.emit('typing',false),1500)};
+
+// ---------- install as app (PWA) ----------
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').classList.remove('hide')});
+$('install').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('install').classList.add('hide')};
+addEventListener('appinstalled',()=>$('install').classList.add('hide'));
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone)$('iosTip').classList.remove('hide');
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
+// ---------- name & photo ----------
+function resetPartner(){$('pName').textContent='অপরিচিত সহপাঠী';$('pAv').classList.add('hide');$('pAv').removeAttribute('src');$('revealBtn').textContent='পরিচয় দিন'}
+function reveal(){if(!paired)return;if(!me.n.trim()&&!me.p){sys('শুরুর পেজে আপনার নাম বা ছবি যোগ করুন, তারপর "পরিচয় দিন" চাপুন।');return}
+  if(!demo&&sock)sock.emit('reveal',{n:me.n.trim(),p:me.p||''});$('revealBtn').textContent='পরিচয় দেওয়া হয়েছে';sys('আপনার নাম/ছবি সঙ্গীকে দেখানো হয়েছে।')}
+$('revealBtn').onclick=reveal;
+
+// ---------- voice messages ----------
+const urls=[];
+function voiceBubble(blob,who){const d=document.createElement('div');d.className='m '+who;const l=document.createElement('div');l.className='vlabel';l.textContent='ভয়েস মেসেজ';const a=document.createElement('audio');a.controls=true;a.preload='metadata';const u=URL.createObjectURL(blob);urls.push(u);a.src=u;d.append(l,a);msgs.append(d);msgs.scrollTop=msgs.scrollHeight;logMsg({w:who,t:'voice',blob})}
+let rec=null,chunks=[],recStart=0,recTimer=0,recSend=false,recStream=null;
+const pickMime=()=>{if(!window.MediaRecorder)return null;for(const m of['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm'])if(MediaRecorder.isTypeSupported(m))return m;return ''};
+function stopRec(send){if(!rec)return;recSend=send;clearInterval(recTimer);try{rec.stop()}catch(e){}}
+function recUI(on){$('recBar').classList.toggle('hide',!on);text.classList.toggle('hide',on);$('mic').classList.toggle('rec',on);$('mic').setAttribute('aria-label',on?'থামিয়ে পাঠান':'ভয়েস মেসেজ রেকর্ড করুন');send.disabled=on||!paired}
+$('mic').onclick=async()=>{
+  if(rec){stopRec(true);return}
+  const mime=pickMime();if(mime===null||!navigator.mediaDevices){sys('এই ব্রাউজারে ভয়েস রেকর্ড করা যায় না। Chrome দিয়ে চেষ্টা করুন।');return}
+  try{recStream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){sys('মাইক্রোফোনের অনুমতি পাওয়া যায়নি। ব্রাউজারের সেটিংস থেকে অনুমতি দিন।');return}
+  if(!paired){recStream.getTracks().forEach(t=>t.stop());return}
+  chunks=[];rec=new MediaRecorder(recStream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{});
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onstop=async()=>{recStream.getTracks().forEach(t=>t.stop());const type=rec.mimeType||mime||'audio/webm';rec=null;recUI(false);if(!demo&&sock)sock.emit('typing',false);
+    if(!recSend||!paired||!chunks.length)return;const blob=new Blob(chunks,{type});
+    if(blob.size>1500000){sys('ভয়েস মেসেজটি অনেক বড়। একটু ছোট করে রেকর্ড করুন।');return}
+    voiceBubble(blob,'me');if(demo){demoReply();return}sock.emit('voice',await blob.arrayBuffer(),type.split(';')[0]+(type.includes('codecs')?';'+type.split(';')[1]:''))};
+  rec.start();recStart=Date.now();recUI(true);if(!demo&&sock)sock.emit('typing','rec');
+  $('recTime').textContent='0:00';recTimer=setInterval(()=>{const s=Math.floor((Date.now()-recStart)/1000);$('recTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=60)stopRec(true)},250)};
+$('recCancel').onclick=()=>stopRec(false);
+$('next').addEventListener('click',()=>{urls.splice(0).forEach(u=>URL.revokeObjectURL(u))});
+
+// ---------- chat history (saved only on this device, IndexedDB) ----------
+let saveOn=true;try{saveOn=localStorage.getItem('dcuSave')!=='0'}catch(e){}
+$('saveToggle').checked=saveOn;$('saveToggle').onchange=e=>{saveOn=e.target.checked;try{localStorage.setItem('dcuSave',saveOn?'1':'0')}catch(e){}};
+let dbP=null;
+function db(){if(!dbP)dbP=new Promise((res,rej)=>{try{const r=indexedDB.open('dcu-history',1);r.onupgradeneeded=()=>r.result.createObjectStore('chats',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return dbP}
+async function store(mode,fn){const d=await db();return new Promise((res,rej)=>{const tx=d.transaction('chats',mode);const r=fn(tx.objectStore('chats'));tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)})}
+let cur=null,saveT=0;
+function newSession(info){cur={id:Date.now(),start:Date.now(),info:info||'',msgs:[]}}
+function logMsg(m){if(!cur||!saveOn)return;m.ts=Date.now();cur.msgs.push(m);clearTimeout(saveT);const snap=cur;saveT=setTimeout(()=>saveChat(snap),400)}
+async function saveChat(c){try{await store('readwrite',st=>st.put(c));const all=await store('readonly',st=>st.getAllKeys());if(all.length>50){const old=all.sort((a,b)=>a-b).slice(0,all.length-50);await store('readwrite',st=>{old.forEach(k=>st.delete(k))})}}catch(e){}}
+const fmt=ts=>{try{return new Date(ts).toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return new Date(ts).toLocaleString()}};
+const hUrls=[];
+function histReset(){hUrls.splice(0).forEach(u=>URL.revokeObjectURL(u));$('histBody').textContent='';$('histBack').style.display='none';$('histTitle').textContent='আগের চ্যাট';$('histDel').textContent='সব মুছুন';delArmed=false}
+let delArmed=false;
+async function showList(){histReset();let list=[];try{list=await store('readonly',st=>st.getAll())}catch(e){$('histBody').textContent='এই ব্রাউজারে আগের চ্যাট সেভ করা যায় না।';return}
+  list.sort((a,b)=>b.start-a.start);if(!list.length){const p=document.createElement('p');p.style.color='var(--mute)';p.textContent='এখনো কোনো চ্যাট সেভ হয়নি।';$('histBody').append(p);return}
+  for(const c of list){const b=document.createElement('button');b.className='hitem';const t=document.createElement('b');t.textContent=(c.info||'অপরিচিত সহপাঠী');const sub=document.createElement('span');const first=c.msgs.find(m=>m.t==='text');sub.textContent=fmt(c.start)+' · '+c.msgs.length+'টি মেসেজ'+(first?' · '+first.v.slice(0,40):'');b.append(t,sub);b.onclick=()=>showChat(c);$('histBody').append(b)}}
+function showChat(c){histReset();$('histTitle').textContent=c.info||'অপরিচিত সহপাঠী';$('histBack').style.display='';$('histDel').textContent='এই চ্যাট মুছুন';$('histDel').dataset.id=c.id;
+  const when=document.createElement('div');when.className='sys';when.textContent=fmt(c.start);$('histBody').append(when);
+  for(const m of c.msgs){const d=document.createElement('div');d.className='m '+(m.w==='me'?'me':'them');if(m.t==='voice'&&m.blob){const a=document.createElement('audio');a.controls=true;a.preload='metadata';const u=URL.createObjectURL(m.blob);hUrls.push(u);a.src=u;d.append(a)}else d.textContent=m.v||'';$('histBody').append(d)}}
+$('histBtn').onclick=()=>{showList();$('histDlg').showModal()};
+$('histBack').onclick=showList;
+$('closeHist').onclick=()=>{histReset();$('histDlg').close()};
+$('histDel').onclick=async()=>{const one=$('histBack').style.display!=='none';if(!delArmed){delArmed=true;$('histDel').textContent=one?'নিশ্চিত? আবার চাপুন':'সব মুছবেন? আবার চাপুন';return}
+  try{if(one){const id=+$('histDel').dataset.id;await store('readwrite',st=>st.delete(id))}else await store('readwrite',st=>st.clear())}catch(e){}showList()};
+
+connect();
+}
+</script>
+</body>
+</html>
