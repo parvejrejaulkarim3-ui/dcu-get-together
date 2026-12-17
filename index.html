@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DCU Get Together</title>
+<meta name="claude:search" content="DCU Get Together is an anonymous one-to-one random chat site for Dhaka Central University students, like Omegle or a campus stranger chat. Students accept the rules, tap Start, get matched with a random classmate, and can end the chat, find someone new, or report. Bengali interface with a navy, maroon and orange look and the DCU crest as its logo, made by RK Parvej in light and dark.">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10285a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DCU Chat">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#0b1730);--card:light-dark(#ffffff,#13234a);--ink:light-dark(#0f1d3d,#eef2fb);--mute:light-dark(#5b6478,#a9b4cc);--line:light-dark(#e4ddd0,#26386a);--acc:light-dark(#8b1a1d,#d2453f);--sun:#f28c1c;--acc2:#10285a;--me:light-dark(#10285a,#2f55b0);--them:light-dark(#ece6da,#1d2f5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:600}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--acc);color:#fff}.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:12px;padding:12px clamp(14px,3vw,28px);border-bottom:1px solid var(--line);background:var(--card)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.logo img{flex:none;border-radius:10px;display:block}
+.online{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:14px;margin-inline-start:auto}
+.dot{width:9px;height:9px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 4px #2fbf7133}
+#demo{background:var(--acc2);color:#f7f4ee;text-align:center;font-size:14px;padding:6px 12px}
+</style>
+<header>
+  <div class="logo">
+    <img src="data:image/jpeg;base64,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" width="44" height="44" alt="DCU লোগো">
+    DCU Get Together
+  </div>
+  <div class="online"><span class="dot"></span><span id="count">—</span> জন অনলাইনে</div>
+  <button class="btn hide" id="install">অ্যাপ ইনস্টল</button>
+  <button class="ghost" id="rulesBtn">নিয়মাবলি</button>
+</header>
+<div id="demo" class="hide">ডেমো মোড: সার্ভার চালু নেই, তাই এখানে একজন নমুনা "অপরিচিত" উত্তর দিচ্ছে। সার্ভারে চালালে আসল শিক্ষার্থীদের সাথে যুক্ত হবেন।</div>
+
+<style>
+#home{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1240px;width:100%;margin:0 auto;padding:clamp(24px,5vw,64px) clamp(16px,3vw,28px)}
+#home h1{font-family:"Sofia Sans Condensed","Hind Siliguri",sans-serif;font-size:clamp(40px,7vw,76px);line-height:1.02;margin:0 0 6px;letter-spacing:-.5px}
+#home h1 span{color:var(--sun)}
+.bn{font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.3;margin:0 0 14px}
+.lead{color:var(--mute);font-size:17px;max-width:34em;margin:0 0 24px}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:0 0 18px;font-size:15px}
+.agree input{width:22px;height:22px;accent-color:var(--acc);flex:none;margin-top:2px}
+#start{font-size:18px;padding:0 30px;min-height:54px}
+#start:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+.dev{font-size:15px;margin:6px 0 0;color:var(--mute)}.dev b{color:var(--ink)}
+.art{background:var(--acc2);border-bottom:8px solid var(--acc);border-radius:28px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:12px;min-height:340px;justify-content:center}
+.b{max-width:80%;padding:10px 16px;border-radius:18px;font-size:16px}
+.b.l{background:#f7f4ee;color:#0f1d3d;border-bottom-left-radius:4px}
+.b.r{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.tag{font-size:12px;opacity:.8;color:#f7f4ee}
+.tag.r{align-self:flex-end}
+@media(max-width:760px){#home{grid-template-columns:1fr}.art{min-height:0;order:-1}}
+</style>
+<main id="home">
+  <section>
+    <h1>DCU <span>Get Together</span></h1>
+    <p class="bn">ঢাকা সেন্ট্রাল ইউনিভার্সিটির শিক্ষার্থীদের ভার্চুয়াল আড্ডার নতুন ঠিকানা</p>
+    <p class="lead">নাম-পরিচয় ছাড়াই ক্যাম্পাসের অচেনা এক সহপাঠীর সাথে সরাসরি কথা বলুন। ভালো না লাগলে এক ক্লিকে নতুন কাউকে খুঁজুন। কোনো মেসেজ সংরক্ষণ করা হয় না।</p>
+    <label class="agree"><input type="checkbox" id="agree"> <span>আমি ১৮+ বয়সী শিক্ষার্থী এবং <a href="#" id="rulesLink" style="color:var(--acc)">নিয়মাবলি</a> মেনে চলব।</span></label>
+    <button class="btn" id="start" disabled>আড্ডা শুরু করুন</button>
+    <p class="small hide" id="iosTip">iPhone-এ অ্যাপ হিসেবে রাখতে: Safari-তে Share চাপুন, তারপর "Add to Home Screen"।</p>
+    <p class="small">এটি একটি শিক্ষার্থী-উদ্যোগ; বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট নয়।</p>
+    <p class="dev">ডেভেলপার: <b>RK Parvej</b></p>
+  </section>
+  <div class="art" aria-hidden="true">
+    <span class="tag">অপরিচিত সহপাঠী</span>
+    <div class="b l">হাই! কোন ডিপার্টমেন্ট? 👋</div>
+    <span class="tag r">আপনি</span>
+    <div class="b r">CSE, ২য় বর্ষ। তুমি?</div>
+    <span class="tag">অপরিচিত সহপাঠী</span>
+    <div class="b l">ইংরেজি! ক্যান্টিনের চা নিয়ে তোমার মত কী?</div>
+    <div class="b r">সেরা, তবে লাইনটা লম্বা 😄</div>
+  </div>
+</main>
+
+<style>
+#chat{flex:1;display:flex;flex-direction:column;max-width:900px;width:100%;margin:0 auto;min-height:0}
+.bar{display:flex;align-items:center;gap:8px;padding:12px clamp(12px,3vw,20px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.who{margin-inline-end:auto}
+.who b{display:block;font-size:17px}
+#status{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
+#status i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+#status.on i{background:#2fbf71}
+#report{background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:0 12px}
+#msgs{flex:1;overflow-y:auto;padding:18px clamp(12px,3vw,20px);display:flex;flex-direction:column;gap:8px}
+.m{max-width:78%;padding:9px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:var(--me);color:#fff;border-bottom-right-radius:4px}
+.m.them{align-self:flex-start;background:var(--them);border-bottom-left-radius:4px}
+.sys{align-self:center;color:var(--mute);font-size:14px;text-align:center;padding:4px 10px}
+#typing{color:var(--mute);font-size:14px;padding:0 20px;height:22px}
+form{display:flex;gap:8px;padding:10px clamp(12px,3vw,20px) 16px;border-top:1px solid var(--line)}
+textarea{flex:1;resize:none;font:inherit;font-size:16px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);height:48px;max-height:120px}
+.spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite;display:inline-block;vertical-align:middle;margin-inline-end:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+<main id="chat" class="hide">
+  <div class="bar">
+    <div class="who"><b>অপরিচিত সহপাঠী</b><span id="status"><i></i><span id="stText">খোঁজা হচ্ছে…</span></span></div>
+    <button id="report" title="রিপোর্ট করুন" aria-label="রিপোর্ট করুন">⚑ রিপোর্ট</button>
+    <button class="ghost" id="end">চ্যাট শেষ</button>
+    <button class="btn" id="next">নতুন খুঁজুন</button>
+  </div>
+  <div id="msgs" aria-live="polite"></div>
+  <div id="typing"></div>
+  <form id="form">
+    <textarea id="text" maxlength="500" placeholder="মেসেজ লিখুন…" aria-label="মেসেজ" disabled></textarea>
+    <button class="btn" id="send" disabled>পাঠান</button>
+  </form>
+</main>
+
+<style>
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);max-width:520px;width:calc(100% - 32px);padding:24px}
+dialog::backdrop{background:#0008}
+dialog h2{margin:0 0 10px;font-size:24px}
+dialog ol{padding-inline-start:20px;margin:0 0 18px}
+dialog li{margin-bottom:6px}
+</style>
+<dialog id="rules">
+  <h2>নিয়মাবলি ও প্রাইভেসি</h2>
+  <ol>
+    <li>সবার সাথে সম্মান রেখে কথা বলুন। হয়রানি, গালিগালাজ বা ঘৃণাসূচক কথা নিষেধ।</li>
+    <li>নিজের বা অন্যের ফোন নম্বর, ঠিকানা, আইডি বা ছবি শেয়ার করবেন না।</li>
+    <li>কেউ অস্বস্তিকর কিছু বললে "রিপোর্ট" চাপুন। ৩টি রিপোর্ট পেলে ২৪ ঘণ্টার জন্য ব্লক।</li>
+    <li>কোনো মেসেজ সার্ভারে সংরক্ষণ করা হয় না; চ্যাট শেষ হলেই মুছে যায়।</li>
+    <li>এটি শিক্ষার্থীদের উদ্যোগ, বিশ্ববিদ্যালয়ের অফিসিয়াল সেবা নয়। ডেভেলপার: RK Parvej।</li>
+  </ol>
+  <button class="btn" id="closeRules">বুঝেছি</button>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const home=$('home'),chat=$('chat'),msgs=$('msgs'),text=$('text'),send=$('send');
+let sock=null,demo=false,paired=false,typingT=0,demoT=[];
+
+// rules dialog
+const openRules=e=>{e&&e.preventDefault();$('rules').showModal()};
+$('rulesBtn').onclick=openRules;$('rulesLink').onclick=openRules;
+$('closeRules').onclick=()=>$('rules').close();
+$('agree').onchange=e=>$('start').disabled=!e.target.checked;
+
+function sys(t,spin){const d=document.createElement('div');d.className='sys';if(spin){const s=document.createElement('span');s.className='spin';d.append(s)}d.append(t);msgs.append(d);msgs.scrollTop=msgs.scrollHeight}
+function bubble(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;msgs.append(d);msgs.scrollTop=msgs.scrollHeight}
+function setPaired(on,label){paired=on;text.disabled=send.disabled=!on;$('status').className=on?'on':'';$('stText').textContent=label;$('typing').textContent='';if(on)text.focus()}
+
+// ---------- real server ----------
+function connect(){
+  if(!window.io)return goDemo();
+  sock=io(location.origin,{reconnectionAttempts:3,timeout:4000});
+  const fail=setTimeout(()=>{if(!sock.connected){sock.close();goDemo()}},4500);
+  sock.on('connect',()=>clearTimeout(fail));
+  sock.on('connect_error',()=>{clearTimeout(fail);sock.close();goDemo()});
+  sock.on('online',n=>$('count').textContent=n);
+  sock.on('waiting',()=>{msgs.textContent='';sys('কাউকে খোঁজা হচ্ছে…',1);setPaired(false,'খোঁজা হচ্ছে…')});
+  sock.on('matched',()=>{msgs.textContent='';sys('একজন সহপাঠী যুক্ত হয়েছেন! কথা শুরু করুন। 👋');setPaired(true,'অনলাইন')});
+  sock.on('message',t=>{$('typing').textContent='';bubble(t,'them')});
+  sock.on('typing',on=>$('typing').textContent=on?'লিখছে…':'');
+  sock.on('partner-left',()=>{sys('অপরিচিত সহপাঠী চলে গেছেন। "নতুন খুঁজুন" চাপুন।');setPaired(false,'সংযোগ বিচ্ছিন্ন')});
+  sock.on('ended',()=>{sys('আপনি চ্যাট শেষ করেছেন।');setPaired(false,'চ্যাট শেষ')});
+  sock.on('reported',()=>{sys('রিপোর্ট জমা হয়েছে। ধন্যবাদ, আপনাকে সংযোগ থেকে সরিয়ে দেওয়া হয়েছে।');setPaired(false,'রিপোর্ট করা হয়েছে')});
+  sock.on('slow-down',()=>sys('একটু ধীরে! খুব দ্রুত মেসেজ পাঠাচ্ছেন।'));
+  sock.on('banned',()=>{sys('একাধিক রিপোর্টের কারণে আপনাকে ২৪ ঘণ্টার জন্য ব্লক করা হয়েছে।');setPaired(false,'ব্লকড')});
+}
+
+// ---------- demo mode (no server) ----------
+const lines=['হাই! কেমন আছো?','আমি বিবিএ-তে পড়ি। তুমি কোন ডিপার্টমেন্ট?','ক্যাম্পাসে প্রিয় জায়গা কোনটা?','সেমিস্টার ফাইনালের প্রস্তুতি কেমন? 😅','আজকের ক্লাসটা অনেক লম্বা ছিল!','ভালো লাগলো কথা বলে 🙂'];
+let li=0;
+function goDemo(){if(demo)return;demo=true;$('demo').classList.remove('hide');$('count').textContent='5';if(!chat.classList.contains('hide'))demoFind()}
+function clearDemo(){demoT.forEach(clearTimeout);demoT=[]}
+function demoFind(){clearDemo();msgs.textContent='';sys('কাউকে খোঁজা হচ্ছে…',1);setPaired(false,'খোঁজা হচ্ছে…');li=0;
+  demoT.push(setTimeout(()=>{msgs.textContent='';sys('একজন সহপাঠী যুক্ত হয়েছেন! কথা শুরু করুন। 👋');setPaired(true,'অনলাইন')},1400))}
+function demoReply(){if(li>=lines.length){demoT.push(setTimeout(()=>{sys('অপরিচিত সহপাঠী চলে গেছেন। "নতুন খুঁজুন" চাপুন।');setPaired(false,'সংযোগ বিচ্ছিন্ন')},1500));return}
+  demoT.push(setTimeout(()=>$('typing').textContent='লিখছে…',600));
+  demoT.push(setTimeout(()=>{$('typing').textContent='';if(paired)bubble(lines[li++],'them')},1800))}
+
+// ---------- actions ----------
+function find(){demo?demoFind():sock&&sock.emit('find')}
+$('start').onclick=()=>{home.classList.add('hide');chat.classList.remove('hide');msgs.textContent='';sys('সার্ভারে যুক্ত হচ্ছে…',1);
+  if(demo)return demoFind();
+  if(sock&&sock.connected)return find();
+  if(sock)sock.once('connect',find)};
+$('next').onclick=find;
+$('end').onclick=()=>{if(demo){clearDemo();if(paired){sys('আপনি চ্যাট শেষ করেছেন।');setPaired(false,'চ্যাট শেষ')}}else sock&&sock.emit('end')};
+$('report').onclick=()=>{if(!paired)return;if(demo){clearDemo();sys('রিপোর্ট জমা হয়েছে। ধন্যবাদ, আপনাকে সংযোগ থেকে সরিয়ে দেওয়া হয়েছে।');setPaired(false,'রিপোর্ট করা হয়েছে')}else sock.emit('report')};
+$('form').onsubmit=e=>{e.preventDefault();const t=text.value.trim();if(!t||!paired)return;bubble(t,'me');text.value='';
+  if(demo)demoReply();else{sock.emit('message',t);sock.emit('typing',false)}};
+text.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('form').requestSubmit()}};
+text.oninput=()=>{if(demo||!sock||!paired)return;sock.emit('typing',true);clearTimeout(typingT);typingT=setTimeout(()=>sock.emit('typing',false),1500)};
+
+// ---------- install as app (PWA) ----------
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').classList.remove('hide')});
+$('install').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('install').classList.add('hide')};
+addEventListener('appinstalled',()=>$('install').classList.add('hide'));
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone)$('iosTip').classList.remove('hide');
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
+connect();
+}
+</script>
+</body>
+</html>
