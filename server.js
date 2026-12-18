@@ -24,7 +24,7 @@ const MAX_VOICE_STORE = 80 * 1024 * 1024;
 const MAX_FEEDBACK = 1000;
 const COLLEGE_COUNT = 8;
 const DEPT_COUNT = 23;
-const SESSION_COUNT = 9;  // index into SESSIONS on the client
+const SESSION_COUNT = 10;  // index into SESSIONS on the client
 const GENDER_COUNT = 3;   // 0 = বলতে চাই না, 1 = ছেলে, 2 = মেয়ে
 const PREF_COUNT = 3;     // 0 = যে কারো সাথে, 1 = ছেলেদের সাথে, 2 = মেয়েদের সাথে
 
