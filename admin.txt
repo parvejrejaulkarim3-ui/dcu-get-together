@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DCU Get Together · অ্যাডমিন</title>
+<link rel="icon" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1730);--card:light-dark(#fff,#13234a);--ink:light-dark(#0f1d3d,#eef2fb);--mute:light-dark(#5b6478,#a9b4cc);--line:light-dark(#e2e7f1,#26386a);--navy:#10285a;--acc:#f28c1c;--red:light-dark(#b3261e,#ff8a80);--a:light-dark(#e8eefc,#1d3266);--b:light-dark(#fdf0e3,#3a2a1a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Hind Siliguri",system-ui,sans-serif}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:10px;min-height:42px;padding:0 14px;font-weight:600;background:var(--navy);color:#fff}
+button.g{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.r{background:var(--red);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select,input,textarea{border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:42px;padding:0 10px}
+textarea{padding:10px;min-height:70px;width:100%;resize:vertical}
+.hide{display:none!important}
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:12px clamp(12px,3vw,28px)}
+header img{width:40px;height:40px;border-radius:10px}
+header b{font-size:18px;flex:1}
+main{max-width:1240px;margin:0 auto;padding:16px clamp(12px,3vw,28px) 40px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{margin:0 0 10px;font-size:19px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.tile span{display:block;font-size:13px;color:var(--mute)}
+.tile b{font-size:26px;font-variant-numeric:tabular-nums}
+.tile.hot b{color:var(--red)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.item{display:block;width:100%;text-align:start;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:auto;font-weight:400}
+.item .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
+.item .who{font-weight:600;margin:2px 0}
+.item .pre{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
+.live{background:#2fbf7133;color:light-dark(#137a42,#7fe0a8)}
+.rep{background:#b3261e22;color:var(--red)}
+.ban{background:#b3261e;color:#fff}
+#detail .sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:640px){#detail .sides{grid-template-columns:1fr}}
+.side{border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.side.a{background:var(--a)}.side.b{background:var(--b)}
+.side .h{display:flex;gap:8px;align-items:center}
+.side img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.msgs{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:65vh;overflow-y:auto;padding:4px}
+.m{max-width:80%;padding:8px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.a{align-self:flex-start;background:var(--a)}.m.b{align-self:flex-end;background:var(--b)}
+.m small{display:block;font-size:11px;color:var(--mute)}
+.m.sys{align-self:center;background:transparent;color:var(--mute);font-size:13px}
+.m audio{display:block;width:230px;max-width:60vw}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:start;padding:8px;border-bottom:1px solid var(--line)}
+#login{max-width:380px;margin:12vh auto;display:flex;flex-direction:column;gap:12px}
+.err{color:var(--red);font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+<header><img src="/icon-192.png" alt=""><b>DCU Get Together · অ্যাডমিন</b><button class="g hide" id="logout" style="color:#fff;border-color:#ffffff55">লগ আউট</button></header>
+
+<form id="login" class="card">
+  <h2>অ্যাডমিন লগইন</h2>
+  <label for="pw">পাসওয়ার্ড</label>
+  <input type="password" id="pw" autocomplete="current-password" required>
+  <button type="submit">ঢুকুন</button>
+  <div class="err" id="loginErr"></div>
+</form>
+
+<main id="app" class="hide">
+  <section class="tiles" id="tiles"></section>
+
+  <section class="card">
+    <h2>সবার কাছে ঘোষণা</h2>
+    <textarea id="annText" maxlength="200" placeholder="যেমন: আজ রাত ১১টায় ১০ মিনিটের জন্য আপডেট হবে"></textarea>
+    <div class="row" style="margin-top:8px"><button id="annSend">ঘোষণা দেখান</button><button class="g" id="annClear">ঘোষণা সরান</button><span id="annNow" style="font-size:13px;color:var(--mute)"></span></div>
+  </section>
+
+  <section class="card" id="listCard">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">চ্যাট</h2>
+      <div class="row">
+        <select id="filter" aria-label="ফিল্টার"><option value="all">সব চ্যাট</option><option value="live">শুধু চলমান</option><option value="reported">শুধু রিপোর্ট করা</option></select>
+        <input id="search" placeholder="শব্দ, নাম বা ইউজার কোড" aria-label="খুঁজুন">
+        <button class="g" id="refresh">রিফ্রেশ</button>
+      </div>
+    </div>
+    <div id="listInfo" style="font-size:13px;color:var(--mute);margin-top:6px"></div>
+    <div class="list" id="list"></div>
+    <button class="g hide" id="more" style="margin-top:10px">আরও দেখুন</button>
+  </section>
+
+  <section class="card hide" id="detail">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="g" id="back">← তালিকায় ফিরুন</button>
+      <div class="row"><button class="g" id="dRefresh">রিফ্রেশ</button><button class="r hide" id="dEnd">চ্যাট বন্ধ করুন</button><button class="g" id="dDelete">চ্যাট মুছুন</button></div></div>
+    <div id="dInfo" style="font-size:13px;color:var(--mute);margin-bottom:8px"></div>
+    <div class="sides" id="sides"></div>
+    <div class="msgs" id="dMsgs"></div>
+  </section>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">ব্যবহারকারীদের মতামত</h2><div class="row"><button class="g" id="fbRefresh">রিফ্রেশ</button><button class="g" id="fbClear">সব মুছুন</button></div></div>
+    <div class="list" id="fbList"></div>
+  </section>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">ব্লক লিস্ট</h2><button class="g" id="bansRefresh">রিফ্রেশ</button></div>
+    <div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>ইউজার কোড</th><th>কারণ</th><th>কবে পর্যন্ত</th><th></th></tr></thead><tbody id="bans"></tbody></table></div>
+    <p style="font-size:13px;color:var(--mute);margin:8px 0 0">সার্ভার আবার চালু হলে চ্যাট, রিপোর্ট আর ব্লক লিস্ট মুছে যায়।</p>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const COLLEGES=['জানাননি','ঢাকা ক্যাম্পাস','ইডেন ক্যাম্পাস','তিতুমীর ক্যাম্পাস','কবি নজরুল ক্যাম্পাস','বদরুন্নেসা ক্যাম্পাস','সোহরাওয়ার্দী ক্যাম্পাস','বাঙলা ক্যাম্পাস'];
+const DEPTS=['জানাননি','বাংলা','ইংরেজি','অর্থনীতি','রাষ্ট্রবিজ্ঞান','ইতিহাস','ইসলামের ইতিহাস ও সংস্কৃতি','দর্শন','সমাজবিজ্ঞান','সমাজকর্ম','মনোবিজ্ঞান','ভূগোল','গণিত','পরিসংখ্যান','পদার্থবিজ্ঞান','রসায়ন','উদ্ভিদবিজ্ঞান','প্রাণিবিজ্ঞান','হিসাববিজ্ঞান','ব্যবস্থাপনা','মার্কেটিং','ফিন্যান্স','অন্যান্য'];
+const SESSIONS=['জানাননি','২০২৪-২৫','২০২৩-২৪','২০২২-২৩','২০২১-২২','২০২০-২১','২০১৯-২০','২০১৮-১৯','তার আগে'];
+const GENDERS=['জানাননি','ছেলে','মেয়ে'];
+const info=s=>{const p=[COLLEGES[s.c]||'জানাননি',DEPTS[s.d]||'জানাননি'];if(s.s>0)p.push('সেশন '+SESSIONS[s.s]);if(s.g>0)p.push(GENDERS[s.g]);return p.join(' · ')};
+const t=ts=>ts?new Date(ts).toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+let sock=null,page=0,openId=null,urls=[],timer=0;
+const emit=(ev,arg)=>new Promise(r=>sock.emit(ev,arg,r));
+
+function login(pw){
+  $('loginErr').textContent='যুক্ত হচ্ছে…';
+  sock=io('/admin',{auth:{pw},reconnectionAttempts:5});
+  sock.on('connect',()=>{try{sessionStorage.setItem('dcuAdmin',pw)}catch(e){}$('login').classList.add('hide');$('app').classList.remove('hide');$('logout').classList.remove('hide');$('loginErr').textContent='';start()});
+  sock.on('connect_error',e=>{const m={wrong:'ভুল পাসওয়ার্ড।',wait:'অনেকবার চেষ্টা হয়েছে, ১০ মিনিট পর আবার চেষ্টা করুন।',off:'অ্যাডমিন বন্ধ আছে: Render-এ ADMIN_PASSWORD সেট করুন।'}[e.message]||'সার্ভারে যুক্ত হওয়া যায়নি।';$('loginErr').textContent=m;try{sessionStorage.removeItem('dcuAdmin')}catch(x){}sock.close()});
+}
+$('login').onsubmit=e=>{e.preventDefault();login($('pw').value)};
+$('logout').onclick=()=>{try{sessionStorage.removeItem('dcuAdmin')}catch(e){}location.reload()};
+try{const s=sessionStorage.getItem('dcuAdmin');if(s)login(s)}catch(e){}
+
+function start(){overview();loadList(true);loadBans();loadFeedback();clearInterval(timer);timer=setInterval(()=>{overview();if(openId)openChat(openId,true);else if(!$('search').value)loadList(true)},8000)}
+
+async function overview(){
+  const o=await emit('overview');if(!o)return;const s=o.stats;
+  const g=s.gender||{};const tiles=[['এখন অনলাইনে',s.total],['ছেলে অনলাইনে',g.male|0],['মেয়ে অনলাইনে',g.female|0],['চলমান চ্যাট',o.live],['সঙ্গী খুঁজছে',o.waiting],['আজকের ভিজিটর',s.visitors],['মোট আড্ডা',s.chats],['মোট মেসেজ',s.messages],['প্রতি মিনিটে',s.perMinute],['সর্বোচ্চ অনলাইন',s.peak],['সংরক্ষিত চ্যাট',o.stored],['রিপোর্ট করা চ্যাট',o.reported,o.reported>0],['নতুন মতামত',o.feedback|0,(o.feedback|0)>0],['ভয়েস (MB)',o.voiceMB]];
+  $('tiles').textContent='';for(const [l,v,hot] of tiles){const d=el('div','tile'+(hot?' hot':''));d.append(el('span','',l),el('b','',Number(v||0).toLocaleString('bn-BD')));$('tiles').append(d)}
+  $('annNow').textContent=o.announcement?'এখন দেখাচ্ছে: '+o.announcement:'এখন কোনো ঘোষণা নেই';
+}
+
+async function loadList(reset){
+  if(reset)page=0;
+  const r=await emit('chats',{filter:$('filter').value,search:$('search').value,page});if(!r)return;
+  if(reset)$('list').textContent='';
+  $('listInfo').textContent='মোট '+r.total.toLocaleString('bn-BD')+'টি চ্যাট';
+  for(const c of r.items){
+    const b=el('button','item');const top=el('div','top');top.append(el('span','',t(c.start)),el('span','',c.count+'টি মেসেজ'));
+    if(c.live)top.append(el('span','badge live','চলমান'));if(c.reports)top.append(el('span','badge rep','রিপোর্ট '+c.reports));
+    if(c.a.banned||c.b.banned)top.append(el('span','badge ban','ব্লকড'));
+    const nm=s=>(s.name?s.name+' · ':'')+info(s);
+    b.append(top,el('div','who',nm(c.a)+'  ↔  '+nm(c.b)),el('div','pre',c.last||'(লেখা নেই)'));
+    b.onclick=()=>openChat(c.id);$('list').append(b)}
+  $('more').classList.toggle('hide',(page+1)*50>=r.total);
+}
+$('more').onclick=()=>{page++;loadList(false)};
+$('filter').onchange=()=>loadList(true);
+let st=0;$('search').oninput=()=>{clearTimeout(st);st=setTimeout(()=>loadList(true),400)};
+$('refresh').onclick=()=>loadList(true);
+
+async function openChat(id,quiet){
+  const c=await emit('chat',id);
+  if(!c){if(!quiet)alertBox('চ্যাটটি আর নেই।');return closeChat()}
+  openId=id;$('listCard').classList.add('hide');$('detail').classList.remove('hide');
+  $('dInfo').textContent='শুরু: '+t(c.start)+(c.end?' · শেষ: '+t(c.end):' · এখন চলছে')+' · '+c.count+'টি মেসেজ'+(c.reports?' · রিপোর্ট '+c.reports+' বার':'');
+  $('dEnd').classList.toggle('hide',!c.live);
+  $('sides').textContent='';
+  for(const k of ['a','b']){const s=c[k];const box=el('div','side '+k);const h=el('div','h');
+    if(s.photo&&/^data:image\/jpeg;base64,/.test(s.photo)){const i=el('img');i.src=s.photo;i.alt='';h.append(i)}
+    const n=el('div');n.append(el('b','',(k==='a'?'ব্যবহারকারী A':'ব্যবহারকারী B')+(s.name?': '+s.name:'')),el('div','',info(s)));h.append(n);
+    const meta=el('div','',null);meta.style.fontSize='13px';meta.textContent='কোড: '+s.key+' · '+(s.online?'অনলাইনে':'অফলাইন')+(s.banned?' · ব্লকড':'');
+    const row=el('div','row');const sel=el('select');[['1','১ দিন'],['7','৭ দিন'],['30','৩০ দিন'],['3650','স্থায়ী']].forEach(([v,l])=>{const o=el('option','',l);o.value=v;sel.append(o)});sel.setAttribute('aria-label','ব্লকের সময়');
+    const bb=el('button','r','ব্লক করুন');bb.onclick=async()=>{if(!(await confirmBox('ব্যবহারকারী '+k.toUpperCase()+' কে ব্লক করবেন?')))return;await emit('ban',{id:c.id,side:k,days:+sel.value,reason:'চ্যাট '+c.id});openChat(c.id,true);loadBans()};
+    row.append(sel,bb);box.append(h,meta,row);$('sides').append(box)}
+  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+  const box=$('dMsgs');const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<40;box.textContent='';
+  for(const m of c.msgs){
+    if(m.t==='reveal'){box.append(el('div','m sys',(m.from==='a'?'A':'B')+' পরিচয় দিয়েছেন: '+m.v+' · '+t(m.ts)));continue}
+    const d=el('div','m '+m.from);d.append(el('small','',(m.from==='a'?'A':'B')+' · '+t(m.ts)));
+    if(m.t==='voice'){if(m.audio){const a=el('audio');a.controls=true;a.preload='none';const u=URL.createObjectURL(new Blob([m.audio],{type:m.mime||'audio/webm'}));urls.push(u);a.src=u;d.append(a)}else d.append(el('span','','(ভয়েস মেসেজ, জায়গা বাঁচাতে মুছে ফেলা হয়েছে)'))}
+    else d.append(document.createTextNode(m.v));
+    box.append(d)}
+  for(const r of c.reportsList||[])box.append(el('div','m sys',(r.by==='a'?'A':'B')+' রিপোর্ট করেছেন · '+t(r.ts)));
+  if(!quiet||atBottom)box.scrollTop=box.scrollHeight;
+}
+function closeChat(){openId=null;$('detail').classList.add('hide');$('listCard').classList.remove('hide');loadList(true)}
+$('back').onclick=closeChat;
+$('dRefresh').onclick=()=>openId&&openChat(openId);
+$('dEnd').onclick=async()=>{if(openId&&await confirmBox('এই চ্যাটটি এখনই বন্ধ করবেন?')){await emit('endchat',openId);openChat(openId,true)}};
+$('dDelete').onclick=async()=>{if(openId&&await confirmBox('এই চ্যাটটি স্থায়ীভাবে মুছে ফেলবেন?')){await emit('deletechat',openId);closeChat()}};
+
+async function loadFeedback(){const list=await emit('feedbacks');const box=$('fbList');box.textContent='';
+  if(!list||!list.length){const p=el('p','',' এখনো কোনো মতামত আসেনি।');p.style.color='var(--mute)';box.append(p);return}
+  for(const f of list){const d=el('div','item');const top=el('div','top');top.append(el('span','',t(f.ts)),el('span','','কোড: '+f.key),el('span','',info(f.prof||{c:0,d:0})));
+    const del=el('button','g','মুছুন');del.style.cssText='min-height:32px;padding:0 10px;font-size:13px';del.onclick=async()=>{await emit('delfeedback',f.id);loadFeedback()};top.append(del);
+    const body=el('div');body.style.cssText='font-size:15px;margin-top:6px;white-space:pre-wrap';body.textContent=f.text;d.append(top,body);box.append(d)}}
+let fbClearArmed=false;
+$('fbRefresh')&&($('fbRefresh').onclick=loadFeedback);
+$('fbClear')&&($('fbClear').onclick=async()=>{if(!fbClearArmed){fbClearArmed=true;$('fbClear').textContent='নিশ্চিত? আবার চাপুন';return}await emit('clearfeedback');$('fbClear').textContent='সব মুছুন';fbClearArmed=false;loadFeedback()});
+async function loadBans(){const list=await emit('bans');const tb=$('bans');tb.textContent='';
+  if(!list||!list.length){const tr=el('tr');const td=el('td','','কেউ ব্লকড নেই');td.colSpan=4;tr.append(td);tb.append(tr);return}
+  for(const b of list){const tr=el('tr');const btn=el('button','g','আনব্লক');btn.onclick=async()=>{await emit('unban',b.key);loadBans()};
+    const td=el('td');td.append(btn);tr.append(el('td','',b.key),el('td','',b.reason||''),el('td','',b.until>Date.now()+3e11?'স্থায়ী':t(b.until)),td);tb.append(tr)}}
+$('bansRefresh').onclick=loadBans;
+
+$('annSend').onclick=async()=>{await emit('announce',$('annText').value);overview()};
+$('annClear').onclick=async()=>{$('annText').value='';await emit('announce','');overview()};
+
+// simple in-page dialogs
+function confirmBox(msg){return new Promise(res=>{const d=document.createElement('dialog');d.style.cssText='border:0;border-radius:16px;padding:20px;max-width:360px;background:var(--card);color:var(--ink)';d.append(el('p','',msg));const r=el('div','row');const y=el('button','r','হ্যাঁ');const n=el('button','g','না');r.append(y,n);d.append(r);document.body.append(d);d.showModal();y.onclick=()=>{d.close();d.remove();res(true)};n.onclick=()=>{d.close();d.remove();res(false)}})}
+function alertBox(msg){const d=document.createElement('dialog');d.style.cssText='border:0;border-radius:16px;padding:20px;background:var(--card);color:var(--ink)';d.append(el('p','',msg));const b=el('button','','ঠিক আছে');b.onclick=()=>{d.close();d.remove()};d.append(b);document.body.append(d);d.showModal()}
+}
+</script>
+</body>
+</html>
